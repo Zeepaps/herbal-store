@@ -99,8 +99,9 @@ create or replace function public.adjust_stock(
 language plpgsql security definer set search_path = public as $$
 declare new_stock int;
 begin
-  -- Called by admins (manual updates) or by server code with the service role.
-  if auth.uid() is not null and not public.is_admin() then
+  -- Allowed only for logged-in admins (manual updates) or server code using the
+  -- service role (Paystack webhook). Anonymous callers are rejected.
+  if coalesce(auth.role(), '') <> 'service_role' and not public.is_admin() then
     raise exception 'not allowed';
   end if;
   update public.product_variants
@@ -114,6 +115,10 @@ begin
   values (p_variant, p_change, p_reason, p_order, p_note, auth.uid());
   return new_stock;
 end $$;
+
+-- Functions are callable by everyone by default in Postgres. Lock this one down.
+revoke execute on function public.adjust_stock(uuid, int, text, uuid, text) from public, anon;
+grant execute on function public.adjust_stock(uuid, int, text, uuid, text) to authenticated, service_role;
 
 -- ---------- Delivery ---------------------------------------------------
 create table public.delivery_zones (
