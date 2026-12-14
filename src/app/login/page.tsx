@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { LoginForm } from "./LoginForm";
 
@@ -7,13 +8,16 @@ const notices: Record<string, string> = {
   "confirm-failed": "That confirmation link did not work. Try signing in, or create the account again.",
 };
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string; confirmed?: string }>;
-}) {
+type Params = Promise<{ error?: string; confirmed?: string }>;
+
+// Reading the URL (?error=...) happens at request time, so it sits inside Suspense.
+async function Form({ searchParams }: { searchParams: Params }) {
   const params = await searchParams;
   const notice = notices[params.error ?? ""] ?? (params.confirmed ? notices.confirmed : undefined);
+  return <LoginForm notice={notice} />;
+}
+
+export default function LoginPage({ searchParams }: { searchParams: Params }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-cream px-4 py-12">
@@ -27,7 +31,9 @@ export default async function LoginPage({
         </Link>
         <h1 className="mb-1 text-3xl font-semibold">Welcome back</h1>
         <p className="mb-6 text-sm text-ink-soft">Sign in to your account.</p>
-        <LoginForm notice={notice} />
+        <Suspense fallback={null}>
+          <Form searchParams={searchParams} />
+        </Suspense>
       </div>
     </div>
   );

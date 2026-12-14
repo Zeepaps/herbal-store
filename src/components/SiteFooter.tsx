@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+// The year is computed once and cached, which Next.js requires for time-based values.
+async function Year() {
+  "use cache";
+  return <>{new Date().getFullYear()}</>;
+}
+
 export function SiteFooter() {
   return (
     <footer className="bg-forest-950 text-[#c9d6bd]">
@@ -28,7 +34,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="mx-auto max-w-[1200px] border-t border-[#2e4433] px-6 py-5 text-[13px] text-[#9fb091]">
-        © {new Date().getFullYear()} [Brand Name]. All rights reserved.
+        © <Year /> [Brand Name]. All rights reserved.
       </div>
     </footer>
   );

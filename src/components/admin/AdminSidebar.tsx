@@ -10,7 +10,8 @@ type Item = { href: string; label: string; ready: boolean; ownerOnly?: boolean }
 const items: Item[] = [
   { href: "/admin", label: "Dashboard", ready: true },
   { href: "/admin/orders", label: "Orders", ready: false },
-  { href: "/admin/products", label: "Products", ready: false },
+  { href: "/admin/products", label: "Products", ready: true },
+  { href: "/admin/categories", label: "Categories", ready: true },
   { href: "/admin/inventory", label: "Inventory", ready: false },
   { href: "/admin/customers", label: "Customers", ready: false },
   { href: "/admin/marketing", label: "Emails & marketing", ready: false },
