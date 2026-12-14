@@ -12,7 +12,7 @@ const items: Item[] = [
   { href: "/admin/orders", label: "Orders", ready: false },
   { href: "/admin/products", label: "Products", ready: true },
   { href: "/admin/categories", label: "Categories", ready: true },
-  { href: "/admin/inventory", label: "Inventory", ready: false },
+  { href: "/admin/inventory", label: "Inventory", ready: true },
   { href: "/admin/customers", label: "Customers", ready: false },
   { href: "/admin/marketing", label: "Emails & marketing", ready: false },
   { href: "/admin/delivery", label: "Delivery", ready: false },
